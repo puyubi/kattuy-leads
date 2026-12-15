@@ -13,7 +13,7 @@ add_action( 'admin_init', function () {
 function ktl_sanitize( $in ) {
 	$d   = ktl_defaults();
 	$out = array();
-	foreach ( array( 'enabled', 'show_form', 'show_whatsapp', 'ask_email', 'ask_message' ) as $k ) {
+	foreach ( array( 'enabled', 'show_form', 'show_whatsapp', 'ask_email', 'ask_message', 'sound' ) as $k ) {
 		$out[ $k ] = empty( $in[ $k ] ) ? 0 : 1;
 	}
 	$out['whatsapp'] = preg_replace( '/\D+/', '', isset( $in['whatsapp'] ) ? $in['whatsapp'] : '' );
@@ -86,9 +86,9 @@ function ktl_settings_page() {
 						<div class="ktl-field"><label>Nombre del asistente</label><input name="<?php echo $f( 'bot_name' ); ?>" value="<?php echo esc_attr( $o['bot_name'] ); ?>" data-pv="bot_name"><p class="description">"Hola, soy Kattuy, el asistente de…"</p></div>
 						<div class="ktl-field"><label>Texto bajo el nombre</label><input name="<?php echo $f( 'subtitle' ); ?>" value="<?php echo esc_attr( $o['subtitle'] ); ?>" data-pv="subtitle"></div>
 					</div>
-					<div class="ktl-field"><label>Primera pregunta</label><input class="large-text" name="<?php echo $f( 'greeting' ); ?>" value="<?php echo esc_attr( $o['greeting'] ); ?>" data-pv="greeting"></div>
+					<div class="ktl-field"><label>Primera pregunta</label><textarea class="large-text ktl-grow" rows="1" name="<?php echo $f( 'greeting' ); ?>" data-pv="greeting"><?php echo esc_textarea( $o['greeting'] ); ?></textarea></div>
 					<div class="ktl-field"><label>Respuestas rápidas a esa pregunta</label><textarea class="large-text" rows="4" name="<?php echo $f( 'interests' ); ?>" data-pv="interests"><?php echo esc_textarea( $o['interests'] ); ?></textarea><p class="description">Una por línea. El visitante también puede escribir con sus palabras.</p></div>
-					<div class="ktl-field"><label>Globo de saludo (con el chat cerrado)</label><input class="large-text" name="<?php echo $f( 'bubble' ); ?>" value="<?php echo esc_attr( $o['bubble'] ); ?>" data-pv="bubble">
+					<div class="ktl-field"><label>Globo de saludo (con el chat cerrado)</label><textarea class="large-text ktl-grow" rows="1" name="<?php echo $f( 'bubble' ); ?>" data-pv="bubble"><?php echo esc_textarea( $o['bubble'] ); ?></textarea>
 						<p class="description">Aparece a los <input type="number" min="0" max="120" class="small-text" name="<?php echo $f( 'bubble_delay' ); ?>" value="<?php echo esc_attr( $o['bubble_delay'] ); ?>"> s (0 = nunca), una vez por visita.</p></div>
 				</details>
 
@@ -100,8 +100,8 @@ function ktl_settings_page() {
 					</div>
 					<div class="ktl-row2">
 						<div class="ktl-field"><label>Número de WhatsApp</label><input name="<?php echo $f( 'whatsapp' ); ?>" value="<?php echo esc_attr( $o['whatsapp'] ); ?>" placeholder="593978986111"><p class="description">Con código de país, sin + ni espacios.</p></div>
-						<div class="ktl-field"><label>Mensaje inicial</label><input name="<?php echo $f( 'wa_message' ); ?>" value="<?php echo esc_attr( $o['wa_message'] ); ?>"><p class="description">Usa {sitio}, {pagina} o {nombre}.</p></div>
-					</div>
+						</div>
+					<div class="ktl-field"><label>Mensaje que llega a WhatsApp</label><textarea class="large-text ktl-grow" rows="2" name="<?php echo $f( 'wa_message' ); ?>"><?php echo esc_textarea( $o['wa_message'] ); ?></textarea><p class="description">Usa {sitio}, {pagina} o {nombre}.</p></div>
 					<div class="ktl-field"><label>Además del teléfono, preguntar</label>
 						<label class="ktl-inline"><input type="checkbox" name="<?php echo $f( 'ask_email' ); ?>" value="1" <?php checked( $o['ask_email'] ); ?> data-pv="ask_email"> Correo (opcional para el visitante)</label>
 						<label class="ktl-inline"><input type="checkbox" name="<?php echo $f( 'ask_message' ); ?>" value="1" <?php checked( $o['ask_message'] ); ?> data-pv="ask_message"> "¿Algo más que quieras contarnos?"</label>
@@ -110,6 +110,7 @@ function ktl_settings_page() {
 				</details>
 
 				<details class="ktl-box"><summary>Avisos, privacidad y más</summary>
+					<div class="ktl-field"><label class="ktl-inline"><input type="checkbox" name="<?php echo $f( 'sound' ); ?>" value="1" <?php checked( ! empty( $o['sound'] ) ); ?> data-pv="sound"> Sonido de aviso cuando Kattuy escribe</label><p class="description">Suave, como un mensaje de chat. El navegador solo lo deja sonar después de que el visitante toca la página.</p></div>
 					<div class="ktl-field"><label>Avisar por correo a</label><input class="regular-text" name="<?php echo $f( 'notify_email' ); ?>" value="<?php echo esc_attr( $o['notify_email'] ); ?>"><p class="description">Varios correos separados por coma.</p></div>
 					<div class="ktl-field"><label>Webhook (opcional)</label><input class="large-text" name="<?php echo $f( 'webhook' ); ?>" value="<?php echo esc_attr( $o['webhook'] ); ?>" placeholder="https://..."><p class="description">Envía cada lead en JSON (por ejemplo, a Kattuy). Solo https.</p></div>
 					<div class="ktl-field"><label>Página de privacidad</label><input class="large-text" name="<?php echo $f( 'privacy_url' ); ?>" value="<?php echo esc_attr( $o['privacy_url'] ); ?>" placeholder="https://"></div>

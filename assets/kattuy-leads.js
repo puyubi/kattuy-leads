@@ -1,4 +1,4 @@
-/* Kattuy Leads 1.2 — chat guiado: Kattuy pregunta paso a paso */
+/* Kattuy Leads 1.3 — chat guiado: Kattuy pregunta paso a paso */
 (function () {
   'use strict';
 
@@ -11,6 +11,46 @@
     var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var lead, run = 0, waiting = null, startedAt = 0, started = false;
     if (panel) panel.hidden = false;
+
+    // Sonido suave de mensaje (sin archivos: se sintetiza con Web Audio).
+    var actx = null;
+    function canSound() {
+      if (cfg.sound === false || document.hidden) return false;
+      var ua = navigator.userActivation;
+      return !ua || ua.hasBeenActive;
+    }
+    function ding(kind) {
+      if (!canSound()) return;
+      try {
+        var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+        actx = actx || new AC();
+        if (actx.state === 'suspended') actx.resume();
+        var t = actx.currentTime + 0.01;
+        var notes = kind === 'hello' ? [[660, 0], [990, 0.11]] : [[880, 0], [1320, 0.07]];
+        notes.forEach(function (n) {
+          var o = actx.createOscillator(), g = actx.createGain();
+          o.type = 'sine'; o.frequency.setValueAtTime(n[0], t + n[1]);
+          g.gain.setValueAtTime(0.0001, t + n[1]);
+          g.gain.exponentialRampToValueAtTime(kind === 'hello' ? 0.09 : 0.06, t + n[1] + 0.015);
+          g.gain.exponentialRampToValueAtTime(0.0001, t + n[1] + 0.22);
+          o.connect(g); g.connect(actx.destination); o.start(t + n[1]); o.stop(t + n[1] + 0.25);
+        });
+      } catch (e) {}
+    }
+    var lastDing = 0;
+    function botSound() { var n = Date.now(); if (root.classList.contains('is-open') && n - lastDing > 250) { lastDing = n; ding(); } }
+
+    // El chat no debe mover la página de fondo (temas con scroll suave, como Lumex).
+    ['wheel', 'touchmove'].forEach(function (ev) {
+      panel.addEventListener(ev, function (e) { e.stopPropagation(); }, { passive: true });
+    });
+
+    // La caja de texto crece con lo que se escribe, sin cortar el mensaje.
+    function grow() { input.style.height = 'auto'; input.style.height = Math.min(input.scrollHeight, 120) + 'px'; }
+    input.addEventListener('input', grow);
+    input.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); if (compose.requestSubmit) compose.requestSubmit(); else compose.dispatchEvent(new Event('submit', { cancelable: true })); }
+    });
 
     function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
     function first(n) { return String(n || '').trim().split(/\s+/)[0]; }
@@ -39,18 +79,21 @@
     function say(text) {
       var my = run;
       var t = row('bot', '<span class="ktl-typing"><i></i><i></i><i></i></span>');
+      root.classList.add('is-typing'); t.classList.add('ktl-row--typing');
       t.querySelector('.ktl-msg').style.padding = '0';
       var ms = Math.min(1500, 450 + String(text).length * 14) * (preview ? 0.6 : 1);
       return wait(ms).then(function () {
         if (my !== run) throw 'stop';
-        var m = t.querySelector('.ktl-msg'); m.style.padding = ''; m.innerHTML = text; scroll();
-      }, function (e) { t.remove(); throw e; });
+        var m = t.querySelector('.ktl-msg'); m.style.padding = ''; m.innerHTML = text;
+        root.classList.remove('is-typing'); t.classList.remove('ktl-row--typing'); botSound(); scroll();
+      }, function (e) { t.remove(); root.classList.remove('is-typing'); throw e; });
     }
     function me(text) { row('user', esc(text) + '<span class="ktl-tick" aria-hidden="true">✓✓</span>'); }
 
     // Espera una respuesta: botones rápidos y/o texto.
     function setup(opts) {
       quick.innerHTML = '';
+      chat.appendChild(quick); // las opciones van dentro del chat: se desplazan con la conversación
       (opts.chips || []).forEach(function (c) {
         var b = document.createElement('button');
         b.type = 'button'; b.className = 'ktl-chip' + (c.cls ? ' ' + c.cls : ''); b.textContent = c.label;
@@ -59,8 +102,7 @@
       });
       var typing = opts.text !== false;
       input.disabled = !typing; sendBtn.disabled = !typing;
-      input.value = '';
-      input.type = opts.type || 'text';
+      input.value = ''; grow();
       input.setAttribute('inputmode', opts.type === 'tel' ? 'tel' : opts.type === 'email' ? 'email' : 'text');
       input.setAttribute('autocomplete', opts.auto || 'off');
       input.placeholder = typing ? (opts.placeholder || 'Escribe aquí…') : 'Elige una opción ↑';
@@ -265,7 +307,11 @@
       var seen = false;
       try { seen = sessionStorage.getItem('ktl_bubble') === '1'; } catch (e) {}
       if (bubble && cfg.delay > 0 && !seen) {
-        setTimeout(function () { if (!root.classList.contains('is-open')) bubble.hidden = false; }, cfg.delay * 1000);
+        setTimeout(function () {
+          if (root.classList.contains('is-open')) return;
+          bubble.hidden = false; ding('hello');
+          root.classList.add('is-waving'); setTimeout(function () { root.classList.remove('is-waving'); }, 1600);
+        }, cfg.delay * 1000);
       }
     } else {
       start();

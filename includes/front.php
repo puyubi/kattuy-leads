@@ -47,11 +47,16 @@ function ktl_js_config( $o = null ) {
 		'askEmail'   => (bool) $o['ask_email'],
 		'askMessage' => (bool) $o['ask_message'],
 		'privacy'    => $o['privacy_url'],
+		'sound'      => ! empty( $o['sound'] ),
 	);
 }
 
 function ktl_bot_svg() {
-	return '<svg class="ktl-bot" viewBox="0 -700 600 720" aria-hidden="true" focusable="false"><path fill="#356dc9" d="M112 -680H218A22 22 0 0 1 240 -658V-532H90V-658A22 22 0 0 1 112 -680Z M90 -354H240V-22A22 22 0 0 1 218 0H112A22 22 0 0 1 90 -22Z M382 -680H488A22 22 0 0 1 510 -658V-532H360V-658A22 22 0 0 1 382 -680Z M360 -354H510V-22A22 22 0 0 1 488 0H382A22 22 0 0 1 360 -22Z"/><rect x="20" y="-518" width="560" height="150" rx="75" fill="#121c2b"/><rect class="ktl-eye" x="216" y="-493" width="48" height="100" rx="24" fill="#c8f046"/><rect class="ktl-eye" x="336" y="-493" width="48" height="100" rx="24" fill="#c8f046"/></svg>';
+	return '<svg class="ktl-bot" viewBox="-20 -740 640 780" aria-hidden="true" focusable="false">'
+		. '<g class="ktl-bot__top"><path fill="#356dc9" d="M112 -680H218A22 22 0 0 1 240 -658V-532H90V-658A22 22 0 0 1 112 -680Z M382 -680H488A22 22 0 0 1 510 -658V-532H360V-658A22 22 0 0 1 382 -680Z"/></g>'
+		. '<g class="ktl-bot__low"><path fill="#356dc9" d="M90 -354H240V-22A22 22 0 0 1 218 0H112A22 22 0 0 1 90 -22Z M360 -354H510V-22A22 22 0 0 1 488 0H382A22 22 0 0 1 360 -22Z"/></g>'
+		. '<g class="ktl-bot__face"><rect x="20" y="-518" width="560" height="150" rx="75" fill="#121c2b"/>'
+		. '<g class="ktl-bot__eyes"><rect class="ktl-eye" x="216" y="-493" width="48" height="100" rx="24" fill="#c8f046"/><rect class="ktl-eye" x="336" y="-493" width="48" height="100" rx="24" fill="#c8f046"/></g></g></svg>';
 }
 
 function ktl_wa_svg() {
@@ -83,7 +88,7 @@ function ktl_render( $o, $preview = false ) {
 			<span data-pv-bubble><?php echo esc_html( $o['bubble'] ); ?></span>
 		</div>
 
-		<section class="ktl-panel" data-ktl-panel role="dialog" aria-modal="false" aria-label="<?php echo esc_attr( 'Chat con ' . $o['brand'] ); ?>" <?php echo $preview ? '' : 'hidden'; ?>>
+		<section class="ktl-panel" data-ktl-panel data-lenis-prevent role="dialog" aria-modal="false" aria-label="<?php echo esc_attr( 'Chat con ' . $o['brand'] ); ?>" <?php echo $preview ? '' : 'hidden'; ?>>
 			<header class="ktl-head">
 				<div class="ktl-head__av"><?php echo $avatar; // phpcs:ignore ?></div>
 				<div class="ktl-head__txt">
@@ -102,7 +107,7 @@ function ktl_render( $o, $preview = false ) {
 			<div class="ktl-quick" data-ktl-quick></div>
 
 			<form class="ktl-compose" data-ktl-compose autocomplete="on">
-				<input class="ktl-compose__in" data-ktl-input type="text" placeholder="Escribe aquí…" aria-label="Escribe tu respuesta" maxlength="400">
+				<textarea class="ktl-compose__in" data-ktl-input rows="1" placeholder="Escribe aquí…" aria-label="Escribe tu respuesta" maxlength="600"></textarea>
 				<input class="ktl-hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
 				<button type="submit" class="ktl-compose__send" aria-label="Enviar">
 					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12 20 4l-4 16-4-7-8-1Z" fill="currentColor"/></svg>

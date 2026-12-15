@@ -3,7 +3,7 @@
  * Plugin Name:       Kattuy Leads
  * Plugin URI:        https://kattuy.com
  * Description:       Botón flotante de Kattuy para recibir leads: formulario de contacto y acceso directo a WhatsApp. Guarda cada lead, avisa por correo y puede enviarlo a Kattuy por webhook.
- * Version:           1.2.0
+ * Version:           1.3.0
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            Puyu
@@ -16,7 +16,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'KTL_VERSION', '1.2.0' );
+define( 'KTL_VERSION', '1.3.0' );
 define( 'KTL_DIR', plugin_dir_path( __FILE__ ) );
 define( 'KTL_FILE', __FILE__ );
 define( 'KTL_URL', plugin_dir_url( __FILE__ ) );
@@ -43,6 +43,7 @@ function ktl_defaults() {
 		'interests'      => "Kattuy CRM\nKattuy para inmobiliarias\nDesarrollo a medida (ERP, CRM, web)\nTienda en línea y pagos\nConsultoría comercial\nOtro",
 		'ask_email'      => 1,
 		'ask_message'    => 0,
+		'sound'          => 1,
 		'notify_email'   => get_option( 'admin_email' ),
 		'webhook'        => '',
 		'privacy_url'    => '',

@@ -39,3 +39,5 @@
 .ktl-pv .ktl{position:fixed}
 .ktl-pv .ktl-panel{max-height:540px}
 .ktl-pv--mobile .ktl-panel{max-height:calc(100% - 96px)}
+
+.ktl-field textarea.ktl-grow{box-sizing:border-box;resize:none;overflow:hidden;min-height:34px;line-height:1.5;padding:6px 8px}

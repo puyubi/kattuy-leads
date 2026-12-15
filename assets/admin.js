@@ -19,7 +19,7 @@ jQuery(function ($) {
       interests: String(v('interests') || '').split(/\n/).map(function (s) { return s.trim(); }).filter(Boolean),
       wa: v('show_whatsapp') ? (v('whatsapp') || base.wa || '0') : '',
       form: !!v('show_form'), askEmail: !!v('ask_email'), askMessage: !!v('ask_message'),
-      waMsg: v('wa_message'), privacy: v('privacy_url')
+      waMsg: v('wa_message'), privacy: v('privacy_url'), sound: !!v('sound')
     });
   }
   function look() {
@@ -40,7 +40,7 @@ jQuery(function ($) {
     else if ($fab.data('bot')) { $fab.html($fab.data('bot')); $fab.removeData('bot'); }
   }
   var t;
-  var CONV = ['brand', 'bot_name', 'greeting', 'interests', 'show_whatsapp', 'show_form', 'ask_email', 'ask_message', 'whatsapp', 'wa_message', 'privacy_url'];
+  var CONV = ['brand', 'bot_name', 'greeting', 'interests', 'show_whatsapp', 'show_form', 'ask_email', 'ask_message', 'whatsapp', 'wa_message', 'privacy_url', 'sound'];
   $(document).on('input change', '.ktl-admin__form :input', function () {
     look();
     var m = (this.name || '').match(/\[(\w+)\]$/);
@@ -91,5 +91,10 @@ jQuery(function ($) {
     $(this).prop('hidden', true);
     look();
   });
+  // Los textos largos se ven completos: la caja crece al escribir.
+  function grow(el) { el.style.height = '0px'; el.style.height = (el.scrollHeight + el.offsetHeight - el.clientHeight) + 'px'; }
+  $(document).on('input', 'textarea.ktl-grow', function () { grow(this); });
+  $('textarea.ktl-grow').each(function () { grow(this); });
+  $('details.ktl-box').on('toggle', function () { $(this).find('textarea.ktl-grow').each(function () { grow(this); }); });
   look();
 });
