@@ -3,8 +3,8 @@
  * Actualizaciones desde GitHub Releases: cuando hay una versión nueva,
  * WordPress la muestra en Plugins con su botón "Actualizar ahora".
  *
- * Cada release lleva la etiqueta vX.Y.Z. Si trae un adjunto kattuy-leads.zip se usa ese;
- * si no, el zip del código del repositorio (con el plugin en la raíz).
+ * Se toma la versión más alta entre el último release (etiqueta vX.Y.Z; adjunto kattuy-leads.zip
+ * o, si no hay, el zip del código) y la cabecera "Version:" de kattuy-leads.php en la rama main.
  * Se puede cambiar el repositorio con define( 'KTL_UPDATE_REPO', 'usuario/repo' ) en wp-config.php.
  */
 if ( ! defined( 'ABSPATH' ) ) {
@@ -50,6 +50,24 @@ function ktl_release() {
 					'date'    => isset( $j['published_at'] ) ? $j['published_at'] : '',
 				);
 			}
+		}
+	}
+	// También se mira la rama main: la versión de la cabecera de kattuy-leads.php.
+	// Así basta con subir el número de versión a main, sin crear un release.
+	$m = wp_remote_get( 'https://raw.githubusercontent.com/' . KTL_UPDATE_REPO . '/main/kattuy-leads.php', array(
+		'timeout' => 8,
+		'headers' => array( 'User-Agent' => 'kattuy-leads/' . KTL_VERSION ),
+	) );
+	if ( ! is_wp_error( $m ) && 200 === wp_remote_retrieve_response_code( $m )
+		&& preg_match( '/^[ \t\/*#@]*Version:\s*([0-9][0-9a-zA-Z.\-]*)/mi', wp_remote_retrieve_body( $m ), $mm ) ) {
+		if ( ! $rel || version_compare( $mm[1], $rel['version'], '>' ) ) {
+			$rel = array(
+				'version' => $mm[1],
+				'zip'     => 'https://github.com/' . KTL_UPDATE_REPO . '/archive/refs/heads/main.zip',
+				'notes'   => '',
+				'url'     => 'https://github.com/' . KTL_UPDATE_REPO,
+				'date'    => '',
+			);
 		}
 	}
 	// Si GitHub no responde, se vuelve a intentar en 1 hora; si responde, en 6.
