@@ -132,6 +132,15 @@ add_action( 'upgrader_process_complete', function () {
 add_filter( 'plugin_row_meta', function ( $meta, $file ) {
 	if ( plugin_basename( KTL_FILE ) === $file && current_user_can( 'update_plugins' ) ) {
 		$meta[] = '<a href="' . esc_url( wp_nonce_url( admin_url( 'plugins.php?ktl_check=1' ), 'ktl_check' ) ) . '">Buscar actualizaciones</a>';
+		// Estado de la última revisión, para saber si el servidor llega a GitHub.
+		$c = get_site_transient( 'ktl_release' );
+		if ( 0 === $c || '0' === $c ) {
+			$meta[] = '<span style="color:#b32d2e">GitHub no respondió; se reintenta en 1 hora</span>';
+		} elseif ( is_array( $c ) && ! empty( $c['version'] ) ) {
+			$meta[] = version_compare( $c['version'], KTL_VERSION, '>' )
+				? '<strong>Versión ' . esc_html( $c['version'] ) . ' disponible</strong>'
+				: 'Al día (última en GitHub: ' . esc_html( $c['version'] ) . ')';
+		}
 	}
 	return $meta;
 }, 10, 2 );
