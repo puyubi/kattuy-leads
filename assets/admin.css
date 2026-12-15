@@ -1,0 +1,41 @@
+/* Kattuy Leads — Ajustes */
+.ktl-admin .ktl-ver{font-size:12px;font-weight:500;color:#646970;background:#f0f0f1;border-radius:20px;padding:2px 8px;vertical-align:middle}
+.ktl-admin .ktl-intro{margin:4px 0 16px;color:#50575e}
+.ktl-admin__grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(380px,520px);gap:24px;align-items:start}
+@media (max-width:1100px){.ktl-admin__grid{grid-template-columns:1fr}}
+.ktl-box{background:#fff;border:1px solid #dcdcde;border-radius:10px;margin:0 0 12px;padding:0 16px}
+.ktl-box summary{cursor:pointer;font-weight:600;font-size:14px;padding:13px 0;list-style:none}
+.ktl-box summary::-webkit-details-marker{display:none}
+.ktl-box summary::after{content:"+";float:right;color:#8c8f94;font-weight:400;font-size:18px;line-height:1}
+.ktl-box[open] summary::after{content:"−"}
+.ktl-box[open]{padding-bottom:6px}
+.ktl-field{margin:0 0 14px}
+.ktl-field>label:first-child{display:block;font-weight:600;margin:0 0 5px}
+.ktl-field input[type=text],.ktl-field input:not([type]),.ktl-field textarea{width:100%;max-width:100%}
+.ktl-field .description{margin-top:4px}
+.ktl-row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ktl-inline{display:inline-flex;align-items:center;gap:5px;margin:0 16px 4px 0}
+.ktl-color{display:inline-flex;align-items:center;gap:8px}
+.ktl-color input[type=color]{width:42px;height:32px;padding:2px;border:1px solid #c3c4c7;border-radius:6px;background:#fff;cursor:pointer}
+.ktl-logo{display:flex;align-items:center;gap:10px}
+.ktl-logo__img{width:44px;height:44px;border-radius:50%;background:#f0f0f1;border:1px solid #dcdcde;display:grid;place-items:center;overflow:hidden}
+.ktl-logo__img img{width:100%;height:100%;object-fit:contain}
+
+.ktl-admin__pv{position:sticky;top:46px}
+.ktl-pv__bar{display:flex;align-items:center;gap:10px;margin:0 0 10px;flex-wrap:wrap}
+.ktl-pv__bar strong{margin-right:auto;font-size:14px}
+.ktl-seg{display:inline-flex;background:#f0f0f1;border-radius:8px;padding:3px}
+.ktl-seg button{border:0;background:none;padding:5px 12px;border-radius:6px;cursor:pointer;font-size:13px;color:#50575e}
+.ktl-seg button.is-on{background:#fff;color:#1d2327;box-shadow:0 1px 2px rgba(0,0,0,.12);font-weight:600}
+/* El marco: transform hace que lo "fixed" del widget quede dentro del marco */
+.ktl-pv{position:relative;transform:translateZ(0);overflow:hidden;margin:0 auto;border-radius:14px;background:#eef2f6;border:1px solid #dcdcde}
+.ktl-pv--web{width:100%;height:640px}
+.ktl-pv--mobile{width:360px;height:700px;border-radius:36px;border:10px solid #10161f;box-shadow:0 20px 40px rgba(0,0,0,.18)}
+.ktl-pv__site{position:absolute;inset:0;padding:22px;display:flex;flex-direction:column;gap:12px;pointer-events:none}
+.ktl-pv__site i{display:block;height:14px;border-radius:7px;background:#d9e0e8}
+.ktl-pv__site i:first-child{width:40%;height:22px;background:#cdd6e1}
+.ktl-pv__site i:nth-child(2){width:85%}.ktl-pv__site i:nth-child(3){width:70%}
+.ktl-pv__site b{display:block;height:90px;border-radius:12px;background:#e2e8ef}
+.ktl-pv .ktl{position:fixed}
+.ktl-pv .ktl-panel{max-height:540px}
+.ktl-pv--mobile .ktl-panel{max-height:calc(100% - 96px)}
