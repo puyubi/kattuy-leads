@@ -19,7 +19,39 @@ function ktl_should_show() {
 
 /** Variables CSS de color según los ajustes. */
 function ktl_style_vars( $o ) {
-	return sprintf( '--ktl-accent:%s;--ktl-head:%s', $o['accent'], $o['header'] );
+	list( $on, $ink ) = ktl_tone( $o['accent'] );
+	return sprintf( '--ktl-accent:%s;--ktl-head:%s;--ktl-on:%s;--ktl-acc-ink:%s', $o['accent'], $o['header'], $on, $ink );
+}
+
+/**
+ * Colores legibles sobre el color principal: si es claro, el texto encima va oscuro
+ * y los bordes/textos de las opciones usan una versión más oscura del mismo color.
+ * (Misma fórmula en assets/kattuy-leads.js para la vista previa.)
+ */
+function ktl_tone( $hex ) {
+	$hex = ltrim( (string) $hex, '#' );
+	if ( 3 === strlen( $hex ) ) {
+		$hex = $hex[0] . $hex[0] . $hex[1] . $hex[1] . $hex[2] . $hex[2];
+	}
+	if ( 6 !== strlen( $hex ) || ! ctype_xdigit( $hex ) ) {
+		return array( '#ffffff', '#' . $hex );
+	}
+	$c = array_map( 'hexdec', str_split( $hex, 2 ) );
+	$l = array_map( function ( $v ) {
+		$v /= 255;
+		return $v <= 0.03928 ? $v / 12.92 : pow( ( $v + 0.055 ) / 1.055, 2.4 );
+	}, $c );
+	$lum = 0.2126 * $l[0] + 0.7152 * $l[1] + 0.0722 * $l[2];
+	if ( $lum <= 0.35 ) {
+		return array( '#ffffff', '#' . $hex );
+	}
+	$d   = array( 12, 27, 42 ); // #0c1b2a
+	$k   = $lum > 0.6 ? 0.4 : 0.6; // cuánto del color original se conserva
+	$ink = '#';
+	foreach ( $c as $i => $v ) {
+		$ink .= sprintf( '%02x', round( $v * $k + $d[ $i ] * ( 1 - $k ) ) );
+	}
+	return array( '#0c1b2a', $ink );
 }
 
 add_action( 'wp_enqueue_scripts', function () {

@@ -24,6 +24,7 @@ jQuery(function ($) {
   }
   function look() {
     w.style.setProperty('--ktl-accent', v('accent'));
+    window.KattuyLeads.tone(w, v('accent'));
     w.style.setProperty('--ktl-head', v('header'));
     $('[name="' + opt + '[accent]"]').next('code').text(v('accent'));
     $('[name="' + opt + '[header]"]').next('code').text(v('header'));

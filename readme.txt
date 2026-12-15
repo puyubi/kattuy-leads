@@ -4,7 +4,7 @@ Tags: leads, whatsapp, contacto, crm, kattuy
 Requires at least: 6.0
 Tested up to: 6.7
 Requires PHP: 7.4
-Stable tag: 1.3.1
+Stable tag: 1.3.2
 License: GPLv2 or later
 
 Chat flotante de Kattuy que conversa con el visitante, recoge sus datos paso a paso y lo lleva a WhatsApp o lo deja listo para el CRM.
@@ -28,6 +28,10 @@ El plugin busca versiones nuevas en GitHub (puyubi/kattuy-leads) y las ofrece en
 En la fila del plugin hay un enlace "Buscar actualizaciones" para revisar al instante.
 
 == Registro de cambios ==
+= 1.3.2 =
+* Con un color principal claro, los textos y botones se oscurecen solos para que se lean bien.
+* Sin barra de desplazamiento en la caja de texto mientras el mensaje es corto.
+
 = 1.3.1 =
 * En Plugins se ve si la versión está al día o si el servidor no logró consultar GitHub.
 

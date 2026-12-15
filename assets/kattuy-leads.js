@@ -46,7 +46,7 @@
     });
 
     // La caja de texto crece con lo que se escribe, sin cortar el mensaje.
-    function grow() { input.style.height = 'auto'; input.style.height = Math.min(input.scrollHeight, 120) + 'px'; }
+    function grow() { input.style.height = 'auto'; var h = input.scrollHeight + 2; input.style.height = Math.min(h, 120) + 'px'; input.style.overflowY = h > 120 ? 'auto' : 'hidden'; }
     input.addEventListener('input', grow);
     input.addEventListener('keydown', function (e) {
       if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); if (compose.requestSubmit) compose.requestSubmit(); else compose.dispatchEvent(new Event('submit', { cancelable: true })); }
@@ -324,7 +324,20 @@
     };
   }
 
-  window.KattuyLeads = { mount: mount };
+  // Igual que ktl_tone() en PHP: texto legible sobre el color principal.
+  function tone(el, hex) {
+    var m = String(hex || '').replace('#', '');
+    if (m.length === 3) m = m.replace(/./g, '$&$&');
+    if (!/^[0-9a-f]{6}$/i.test(m)) return;
+    var c = [0, 2, 4].map(function (i) { return parseInt(m.substr(i, 2), 16); });
+    var l = c.map(function (v) { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); });
+    var lum = 0.2126 * l[0] + 0.7152 * l[1] + 0.0722 * l[2], d = [12, 27, 42], k = lum > 0.6 ? 0.4 : 0.6;
+    var ink = lum <= 0.35 ? '#' + m : '#' + c.map(function (v, i) { return ('0' + Math.round(v * k + d[i] * (1 - k)).toString(16)).slice(-2); }).join('');
+    el.style.setProperty('--ktl-on', lum <= 0.35 ? '#ffffff' : '#0c1b2a');
+    el.style.setProperty('--ktl-acc-ink', ink);
+  }
+
+  window.KattuyLeads = { mount: mount, tone: tone };
 
   var root = document.querySelector('[data-ktl]:not(.ktl--preview)');
   if (root && window.KTL) mount(root, window.KTL);
