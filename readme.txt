@@ -28,6 +28,16 @@ El plugin busca versiones nuevas en GitHub (puyubi/kattuy-leads) y las ofrece en
 En la fila del plugin hay un enlace "Buscar actualizaciones" para revisar al instante.
 
 == Registro de cambios ==
+= 1.3.1 =
+* En Plugins se ve si la versión está al día o si el servidor no logró consultar GitHub.
+
+= 1.3.0 =
+* Las respuestas rápidas van dentro del chat y se desplazan con la conversación.
+* Kattuy animado: respira, mira a los lados, parpadea y saluda.
+* Sonido suave de aviso cuando Kattuy escribe (se puede apagar).
+* La caja de texto crece y no corta el mensaje; los textos largos de Ajustes se ven completos.
+* Actualizaciones también desde la rama main de GitHub.
+
 = 1.2.0 =
 * Chat guiado: Kattuy saluda, pregunta qué necesita, el nombre y cómo prefiere seguir (WhatsApp o que lo contacten), paso a paso como en WhatsApp.
 * Respuestas rápidas, indicador de "escribiendo…", validación amable del teléfono y correo.
